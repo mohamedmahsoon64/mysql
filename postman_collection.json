@@ -1,0 +1,39 @@
+{
+  "info": {"name":"Assignment 4 - Retail Store API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:3000"},{"key":"adminKey","value":"replace-with-a-long-random-secret"}],
+  "item":[
+    {"name":"Products","item":[
+      {"name":"Create product","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"ProductName\":\"Milk\",\"Price\":15,\"StockQuantity\":50,\"SupplierID\":1}"},"url":"{{baseUrl}}/products"}},
+      {"name":"Get all products","request":{"method":"GET","url":"{{baseUrl}}/products"}},
+      {"name":"Get product by ID","request":{"method":"GET","url":"{{baseUrl}}/products/1"}},
+      {"name":"Update product","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"Price\":18.5,\"StockQuantity\":45}"},"url":"{{baseUrl}}/products/1"}},
+      {"name":"Delete product by ID","request":{"method":"DELETE","url":"{{baseUrl}}/products/1"}},
+      {"name":"Update Bread price","request":{"method":"PATCH","url":"{{baseUrl}}/products/by-name/bread/price"}},
+      {"name":"Delete Eggs","request":{"method":"DELETE","url":"{{baseUrl}}/products/by-name/eggs"}}
+    ]},
+    {"name":"Suppliers","item":[
+      {"name":"Create supplier","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"SupplierName\":\"FreshFoods\",\"ContactNumber\":\"01001234567\"}"},"url":"{{baseUrl}}/suppliers"}},
+      {"name":"Get suppliers","request":{"method":"GET","url":"{{baseUrl}}/suppliers"}},
+      {"name":"Update supplier","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"ContactNumber\":\"01009998877\"}"},"url":"{{baseUrl}}/suppliers/1"}},
+      {"name":"Delete supplier","request":{"method":"DELETE","url":"{{baseUrl}}/suppliers/1"}}
+    ]},
+    {"name":"Sales","item":[
+      {"name":"Record sale","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"ProductID\":1,\"QuantitySold\":2,\"SaleDate\":\"2025-05-20\"}"},"url":"{{baseUrl}}/sales"}},
+      {"name":"Get all sales","request":{"method":"GET","url":"{{baseUrl}}/sales"}},
+      {"name":"Get sales by product","request":{"method":"GET","url":"{{baseUrl}}/sales/product/1"}}
+    ]},
+    {"name":"Reports","item":[
+      {"name":"Total quantity sold per product","request":{"method":"GET","url":"{{baseUrl}}/reports/total-quantity-sold"}},
+      {"name":"Highest stock product","request":{"method":"GET","url":"{{baseUrl}}/reports/highest-stock"}},
+      {"name":"Suppliers starting with F","request":{"method":"GET","url":"{{baseUrl}}/reports/suppliers-starting-f"}},
+      {"name":"Products never sold","request":{"method":"GET","url":"{{baseUrl}}/reports/never-sold"}},
+      {"name":"Sales details with product name","request":{"method":"GET","url":"{{baseUrl}}/reports/sales-details"}}
+    ]},
+    {"name":"Admin schema changes","item":[
+      {"name":"Add Category","request":{"method":"POST","header":[{"key":"x-admin-key","value":"{{adminKey}}"}],"url":"{{baseUrl}}/admin/products/add-category"}},
+      {"name":"Remove Category","request":{"method":"DELETE","header":[{"key":"x-admin-key","value":"{{adminKey}}"}],"url":"{{baseUrl}}/admin/products/remove-category"}},
+      {"name":"ContactNumber VARCHAR(15)","request":{"method":"PATCH","header":[{"key":"x-admin-key","value":"{{adminKey}}"}],"url":"{{baseUrl}}/admin/suppliers/contact-number-type"}},
+      {"name":"ProductName NOT NULL","request":{"method":"PATCH","header":[{"key":"x-admin-key","value":"{{adminKey}}"}],"url":"{{baseUrl}}/admin/products/product-name-not-null"}}
+    ]}
+  ]
+}
